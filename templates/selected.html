@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Selected Plates</title>
+    <style>
+        /* Background with gradient */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #d9f1f1;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        /* Buttons */
+        .action-btn {
+            padding: 8px 14px;
+            margin: 2px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #60e2c4 0%, #12a878 100%);
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .action-btn:hover {
+            background: linear-gradient(135deg, #4fceb7 0%, #7cf4be 100%);
+            transform: scale(1.05);
+        }
+
+        /* Back link button */
+        .back-link {
+            margin-top: 20px;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .back-btn {
+            padding: 10px 16px;
+            border-radius: 10px;
+            background: #34495e;
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .back-btn:hover {
+            background: #2c3e50;
+            transform: scale(1.05);
+        }
+
+        /* Table */
+        .plate-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .plate-table th, .plate-table td {
+            border: 1px solid #a0f0db;
+            padding: 10px;
+            text-align: center;
+        }
+        .plate-table th {
+            background: linear-gradient(135deg, #5fe6ae 0%, #0fcaa1 100%);
+            color: white;
+        }
+        .plate-table tr:nth-child(even) {
+            background-color: #a1ecda;
+        }
+        .plate-table tr:hover {
+            background: #8aead0;
+            transition: 0.3s;
+        }
+
+        /* Top actions row */
+        .top-actions {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Selected Plates</h1>
+
+        <div class="top-actions">
+            <a href="{% url 'plate_list' %}">
+                <button type="button" class="action-btn">✏ Edit Selection</button>
+            </a>
+        </div>
+
+        {% if plates %}
+            <table class="plate-table">
+                <tr>
+                    <th>CHILD_PLATE_NO</th>
+                    <th>CHILD_PLATE_THK</th>
+                    <th>CHILD_PLATE_WTH</th>
+                    <th>CHILD_PLATE_LTH</th>
+                    <th>SPEC_CD</th>
+                    <th>LOC_CD</th>
+                    <th>USAGE_GRP</th>
+                    <th>FINAL_INSP_RESULT</th>
+                    <th>YD_LOC_CD</th>
+                    <th>Actions</th>
+                </tr>
+                {% for sp in plates %}
+                <tr>
+                    <td>{{ sp.plate.CHILD_PLATE_NO }}</td>
+                    <td>{{ sp.plate.CHILD_PLATE_THK }}</td>
+                    <td>{{ sp.plate.CHILD_PLATE_WTH }}</td>
+                    <td>{{ sp.plate.CHILD_PLATE_LTH }}</td>
+                    <td>{{ sp.plate.SPEC_CD }}</td>
+                    <td>{{ sp.plate.LOC_CD }}</td>
+                    <td>{{ sp.plate.USAGE_GRP }}</td>
+                    <td>{{ sp.plate.FINAL_INSP_RESULT }}</td>
+                    <td>{{ sp.plate.YD_LOC_CD }}</td>
+                    <td>
+                        <form method="post" action="{% url 'delete_plate' sp.id %}" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="action-btn">🗑 Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p style="text-align:center; font-weight:bold; color:#2c3e50;">No plates selected.</p>
+        {% endif %}
+
+        <div style="text-align:center; margin-top:20px;">
+            <a href="{% url 'plate_list' %}" class="back-link">
+                <button class="back-btn">🔙 Back to All Plates</button>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
